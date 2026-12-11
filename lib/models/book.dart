@@ -10,4 +10,6 @@ class Book {
     required this.category,
     required this.coverUrl,
   });
+
+  static List<Book> savedBooks = [];
 }
