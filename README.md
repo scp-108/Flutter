@@ -1,6 +1,6 @@
-# adtflutter
+# LibraryApp
 
-A new Flutter project.
+A new Flutter project for simple e-books or a library applicaton.
 
 ## Getting Started
 
