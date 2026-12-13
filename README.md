@@ -20,8 +20,8 @@ Open Library API – [https://openlibrary.org/developers/api](https://openlibrar
 
 | Member | Contribution |
 |---|---|
-| Anjelo M. Valmonte (@JeloMV) | Flutter project setup, Open Library API integration, book search and browsing, main application interface and screen layouts |
-| Jonaly P. Deaño (@scp-108) | Book details improvements, alternative title retrieval, favorites and My Library, Hive local storage and offline caching |
+| Anjelo M. Valmonte | Flutter project setup, Open Library API integration, book search and browsing, main application interface and screen layouts |
+| Jonaly P. Deaño | Book details improvements, alternative title retrieval, favorites and My Library, Hive local storage and offline caching |
 
 ## How to Run
 
@@ -36,4 +36,33 @@ flutter build apk --release
 
 ## Screenshots
 
-See the `/screenshots` folder (Explore Books, Book Details, My Library, Offline Mode, Loading, and Error states).
+<table>
+  <tr>
+    <td align="center">
+      <b>Explore Books</b><br>
+      <img src="screenshots/explore.png" width="300">
+    </td>
+    <td align="center">
+      <b>Book Details</b><br>
+      <img src="screenshots/details.png" width="300">
+    </td>
+    <td align="center">
+      <b>My Library</b><br>
+      <img src="screenshots/library.png" width="300">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <b>Offline Mode</b><br>
+      <img src="screenshots/offline.png" width="300">
+    </td>
+    <td align="center">
+      <b>Loading State</b><br>
+      <img src="screenshots/loading.png" width="300">
+    </td>
+    <td align="center">
+      <b>Error State</b><br>
+      <img src="screenshots/error.png" width="300">
+    </td>
+  </tr>
+</table>
