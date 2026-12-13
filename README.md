@@ -40,29 +40,29 @@ flutter build apk --release
   <tr>
     <td align="center">
       <b>Explore Books</b><br>
-      <img src="screenshots/explore.png" width="150">
+      <img src="screenshots/explore.png" width="300">
     </td>
     <td align="center">
       <b>Book Details</b><br>
-      <img src="screenshots/details.png" width="150">
+      <img src="screenshots/details.png" width="300">
     </td>
     <td align="center">
       <b>My Library</b><br>
-      <img src="screenshots/library.png" width="150">
+      <img src="screenshots/library.png" width="300">
     </td>
   </tr>
   <tr>
     <td align="center">
       <b>Offline Mode</b><br>
-      <img src="screenshots/offline.png" width="150">
+      <img src="screenshots/offline.png" width="300">
     </td>
     <td align="center">
       <b>Loading State</b><br>
-      <img src="screenshots/loading.png" width="150">
+      <img src="screenshots/loading.png" width="300">
     </td>
     <td align="center">
       <b>Error State</b><br>
-      <img src="screenshots/error.png" width="150">
+      <img src="screenshots/error.png" width="300">
     </td>
   </tr>
 </table>
