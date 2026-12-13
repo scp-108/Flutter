@@ -1,17 +1,39 @@
-# LibraryApp
+# ReadMedia
 
-A new Flutter project for simple e-books or a library applicaton.
+A Flutter-based book discovery and personal library app that allows users to search for books, view book details, and save their favorite titles for offline access.
 
-## Getting Started
+## API Used
 
-This project is a starting point for a Flutter application.
+Open Library API – [https://openlibrary.org/developers/api](https://openlibrary.org/developers/api) (free, no API key required)
 
-A few resources to get you started if this is your first Flutter project:
+## Features
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- Search and browse books using the Open Library API
+- View book details, including title, author, publication year, and description
+- Retrieve and display alternative book titles when available
+- Save favorite books to My Library using Hive
+- Cache search results for offline access
+- Display previously cached results when offline
+- Offline indicator when showing saved search results
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Members and Contributions
+
+| Member | Contribution |
+|---|---|
+| Anjelo M. Valmonte (@JeloMV) | Flutter project setup, Open Library API integration, book search and browsing, main application interface and screen layouts |
+| Jonaly P. Deaño (@scp-108) | Book details improvements, alternative title retrieval, favorites and My Library, Hive local storage and offline caching |
+
+## How to Run
+
+1. `flutter pub get`
+2. `flutter run`
+
+To build the APK:
+
+```bash
+flutter build apk --release
+```
+
+## Screenshots
+
+See the `/screenshots` folder (Explore Books, Book Details, My Library, Offline Mode, Loading, and Error states).
