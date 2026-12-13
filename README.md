@@ -36,4 +36,20 @@ flutter build apk --release
 
 ## Screenshots
 
-See the `/screenshots` folder (Explore Books, Book Details, My Library, Offline Mode, Loading, and Error states).
+### 1. Explore Books
+![Explore Books](screenshots/explore.png)
+
+### 2. Book Details
+![Book Details](screenshots/details.png)
+
+### 3. My Library
+![My Library](screenshots/library.png)
+
+### 4. Offline Mode
+![Offline Mode](screenshots/offline.png)
+
+### 5. Loading State
+![Loading State](screenshots/loading.png)
+
+### 6. Error State
+![Error State](screenshots/error.png)
