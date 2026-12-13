@@ -4,17 +4,17 @@ import 'screens/home.dart';
 import 'screens/library.dart';
 
 void main() {
-  runApp(const BookTokApp());
+  runApp(const ReadMediaApp());
 }
 
-class BookTokApp extends StatelessWidget {
-  const BookTokApp({super.key});
+class ReadMediaApp extends StatelessWidget {
+  const ReadMediaApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'BookTok',
+      title: 'ReadMedia',
       theme: ThemeData(
         brightness: Brightness.dark,
         scaffoldBackgroundColor: const Color(0xFF080808),

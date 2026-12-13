@@ -1,134 +1,67 @@
 import 'package:flutter/material.dart';
 import 'package:adtflutter/models/book.dart';
+import 'package:adtflutter/screens/book_details.dart';
 
-class BookDetailsScreen extends StatefulWidget {
-  final Book book;
-
-  const BookDetailsScreen({super.key, required this.book});
-
-  @override
-  State<BookDetailsScreen> createState() => _BookDetailsScreenState();
-}
-
-class _BookDetailsScreenState extends State<BookDetailsScreen> {
-  bool isSaved = false;
-
-  @override
-  void initState() {
-    super.initState();
-    isSaved = Book.savedBooks.contains(widget.book);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final book = widget.book;
-
-    return Scaffold(
-      appBar: AppBar(title: const Text('Book Details')),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Image.network(
-                book.coverUrl,
-                width: 150,
-                height: 220,
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) {
-                  return const Icon(
-                    Icons.book,
-                    size: 80,
-                    color: Color(0xFF23ECE8),
-                  );
-                },
-              ),
-
-              const SizedBox(height: 20),
-
-              Text(
-                book.title,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-
-              const SizedBox(height: 8),
-
-              Text(book.author, style: const TextStyle(color: Colors.white60)),
-
-              const SizedBox(height: 8),
-
-              Text(
-                book.category,
-                style: const TextStyle(color: Color(0xFF23ECE8)),
-              ),
-
-              const SizedBox(height: 24),
-
-              IconButton(
-                onPressed: () {
-                  setState(() {
-                    if (isSaved) {
-                      Book.savedBooks.remove(book);
-                      isSaved = false;
-                    } else {
-                      Book.savedBooks.add(book);
-                      isSaved = true;
-                    }
-                  });
-                },
-                icon: Icon(
-                  isSaved ? Icons.bookmark : Icons.bookmark_border,
-                  color: isSaved ? const Color(0xFFF62B54) : null,
-                  size: 28,
-                ),
-                tooltip: 'Save to Library',
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class LibraryScreen extends StatelessWidget {
+class LibraryScreen extends StatefulWidget {
   const LibraryScreen({super.key});
 
+  @override
+  State<LibraryScreen> createState() => _LibraryScreenState();
+}
+
+class _LibraryScreenState extends State<LibraryScreen> {
   @override
   Widget build(BuildContext context) {
     final books = Book.savedBooks;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Library')),
+      appBar: AppBar(
+        title: const Text(
+          'My Library',
+          style: TextStyle(
+            color: Color(0xFFF62B54),
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
       body: books.isEmpty
-          ? const Center(child: Text('No saved books yet'))
-          : ListView.builder(
+          ? const Center(
+              child: Text(
+                'No saved books yet.',
+                style: TextStyle(color: Colors.white60),
+              ),
+            )
+          : ListView.separated(
               itemCount: books.length,
+              separatorBuilder: (context, index) =>
+                  const Divider(color: Colors.white12),
               itemBuilder: (context, index) {
                 final book = books[index];
+
                 return ListTile(
                   leading: Image.network(
                     book.coverUrl,
-                    width: 48,
-                    height: 64,
+                    width: 45,
+                    height: 60,
                     fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) =>
-                        const Icon(Icons.book),
+                    errorBuilder: (context, error, stackTrace) {
+                      return const Icon(Icons.book, color: Color(0xFF23ECE8));
+                    },
                   ),
                   title: Text(book.title),
-                  subtitle: Text(book.author),
+                  subtitle: Text(
+                    book.author,
+                    style: const TextStyle(color: Colors.white60),
+                  ),
                   onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute<void>(
+                      MaterialPageRoute(
                         builder: (context) => BookDetailsScreen(book: book),
                       ),
-                    );
+                    ).then((value) {
+                      setState(() {});
+                    });
                   },
                 );
               },
