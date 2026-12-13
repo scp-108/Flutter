@@ -36,20 +36,33 @@ flutter build apk --release
 
 ## Screenshots
 
-### 1. Explore Books
-![Explore Books](screenshots/explore.png)
-
-### 2. Book Details
-![Book Details](screenshots/details.png)
-
-### 3. My Library
-![My Library](screenshots/library.png)
-
-### 4. Offline Mode
-![Offline Mode](screenshots/offline.png)
-
-### 5. Loading State
-![Loading State](screenshots/loading.png)
-
-### 6. Error State
-![Error State](screenshots/error.png)
+<table>
+  <tr>
+    <td align="center">
+      <b>Explore Books</b><br>
+      <img src="screenshots/explore.png" width="150">
+    </td>
+    <td align="center">
+      <b>Book Details</b><br>
+      <img src="screenshots/details.png" width="150">
+    </td>
+    <td align="center">
+      <b>My Library</b><br>
+      <img src="screenshots/library.png" width="150">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <b>Offline Mode</b><br>
+      <img src="screenshots/offline.png" width="150">
+    </td>
+    <td align="center">
+      <b>Loading State</b><br>
+      <img src="screenshots/loading.png" width="150">
+    </td>
+    <td align="center">
+      <b>Error State</b><br>
+      <img src="screenshots/error.png" width="150">
+    </td>
+  </tr>
+</table>
