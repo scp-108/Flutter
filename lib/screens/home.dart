@@ -12,6 +12,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final BookRepository bookRepository = BookRepository();
+  final TextEditingController searchController = TextEditingController();
 
   late Future<List<Book>> booksFuture;
 
@@ -19,6 +20,24 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     booksFuture = bookRepository.searchBooks('fiction');
+  }
+
+  @override
+  void dispose() {
+    searchController.dispose();
+    super.dispose();
+  }
+
+  void searchBooks() {
+    final query = searchController.text.trim();
+
+    if (query.isEmpty) {
+      return;
+    }
+
+    setState(() {
+      booksFuture = bookRepository.searchBooks(query);
+    });
   }
 
   @override
@@ -43,6 +62,33 @@ class _HomeScreenState extends State<HomeScreen> {
               style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
             ),
           ),
+
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: TextField(
+              controller: searchController,
+              onSubmitted: (value) {
+                searchBooks();
+              },
+              decoration: InputDecoration(
+                hintText: 'Search books...',
+                prefixIcon: const Icon(Icons.search),
+                suffixIcon: IconButton(
+                  onPressed: searchBooks,
+                  icon: const Icon(Icons.arrow_forward),
+                ),
+                filled: true,
+                fillColor: const Color(0xFF151515),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide.none,
+                ),
+              ),
+            ),
+          ),
+
+          const SizedBox(height: 16),
+
           Expanded(
             child: FutureBuilder<List<Book>>(
               future: booksFuture,
@@ -63,8 +109,10 @@ class _HomeScreenState extends State<HomeScreen> {
                         ElevatedButton(
                           onPressed: () {
                             setState(() {
+                              final query = searchController.text.trim();
+
                               booksFuture = bookRepository.searchBooks(
-                                'fiction',
+                                query.isEmpty ? 'fiction' : query,
                               );
                             });
                           },

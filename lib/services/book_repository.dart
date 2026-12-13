@@ -26,16 +26,41 @@ class BookRepository {
           author: authors != null && authors.isNotEmpty
               ? authors.first.toString()
               : 'Unknown Author',
-          category: subjects != null && subjects.isNotEmpty
-              ? subjects.first.toString()
-              : 'General',
           coverUrl: coverId != null
               ? 'https://covers.openlibrary.org/b/id/$coverId-M.jpg'
               : '',
+          firstPublishedYear: item['first_publish_year']?.toString(),
+          workKey: item['key']?.toString(),
+          alternativeTitle: null,
         );
       }).toList();
     } else {
       throw Exception('Failed to load books');
     }
+  }
+
+  Future<String?> getBookDescription(String? workKey) async {
+    if (workKey == null || workKey.isEmpty) {
+      return null;
+    }
+
+    final url = Uri.https('openlibrary.org', '$workKey.json');
+
+    final response = await http.get(url);
+
+    if (response.statusCode == 200) {
+      final data = jsonDecode(response.body);
+      final description = data['description'];
+
+      if (description is String) {
+        return description;
+      }
+
+      if (description is Map) {
+        return description['value']?.toString();
+      }
+    }
+
+    return null;
   }
 }
