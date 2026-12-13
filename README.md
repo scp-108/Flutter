@@ -20,8 +20,8 @@ Open Library API – [https://openlibrary.org/developers/api](https://openlibrar
 
 | Member | Contribution |
 |---|---|
-| Anjelo M. Valmonte (@JeloMV) | Flutter project setup, Open Library API integration, book search and browsing, main application interface and screen layouts |
-| Jonaly P. Deaño (@scp-108) | Book details improvements, alternative title retrieval, favorites and My Library, Hive local storage and offline caching |
+| Anjelo M. Valmonte | Flutter project setup, Open Library API integration, book search and browsing, main application interface and screen layouts |
+| Jonaly P. Deaño | Book details improvements, alternative title retrieval, favorites and My Library, Hive local storage and offline caching |
 
 ## How to Run
 
