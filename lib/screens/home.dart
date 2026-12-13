@@ -129,56 +129,92 @@ class _HomeScreenState extends State<HomeScreen> {
                   return const Center(child: Text('No books found.'));
                 }
 
-                return ListView.separated(
-                  itemCount: books.length,
-                  separatorBuilder: (context, index) =>
-                      const Divider(color: Colors.white12),
-                  itemBuilder: (context, index) {
-                    final book = books[index];
-
-                    return ListTile(
-                      leading: book.coverUrl.isNotEmpty
-                          ? Image.network(
-                              book.coverUrl,
-                              width: 45,
-                              height: 60,
-                              fit: BoxFit.cover,
-                              errorBuilder: (context, error, stackTrace) {
-                                return const Icon(
-                                  Icons.book,
-                                  color: Color(0xFF23ECE8),
-                                  size: 40,
-                                );
-                              },
-                            )
-                          : const Icon(
-                              Icons.book,
-                              color: Color(0xFF23ECE8),
-                              size: 40,
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Displays an indicator when cached books are being used.
+                    if (bookRepository.lastSearchUsedCache)
+                      const Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 8,
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.wifi_off,
+                              color: Color(0xFFF62B54),
+                              size: 18,
                             ),
-                      title: Text(
-                        book.title,
-                        style: const TextStyle(fontWeight: FontWeight.bold),
+                            SizedBox(width: 8),
+                            Text(
+                              'Offline - Showing saved results',
+                              style: TextStyle(
+                                color: Color(0xFFF62B54),
+                                fontSize: 13,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                      subtitle: Text(
-                        book.author,
-                        style: const TextStyle(color: Colors.white60),
+
+                    Expanded(
+                      child: ListView.separated(
+                        itemCount: books.length,
+                        separatorBuilder: (context, index) =>
+                            const Divider(color: Colors.white12),
+                        itemBuilder: (context, index) {
+                          final book = books[index];
+
+                          return ListTile(
+                            leading: book.coverUrl.isNotEmpty
+                                ? Image.network(
+                                    book.coverUrl,
+                                    width: 45,
+                                    height: 60,
+                                    fit: BoxFit.cover,
+                                    errorBuilder: (context, error, stackTrace) {
+                                      return const Icon(
+                                        Icons.book,
+                                        color: Color(0xFF23ECE8),
+                                        size: 40,
+                                      );
+                                    },
+                                  )
+                                : const Icon(
+                                    Icons.book,
+                                    color: Color(0xFF23ECE8),
+                                    size: 40,
+                                  ),
+                            title: Text(
+                              book.title,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            subtitle: Text(
+                              book.author,
+                              style: const TextStyle(color: Colors.white60),
+                            ),
+                            trailing: const Icon(
+                              Icons.arrow_forward_ios,
+                              size: 16,
+                              color: Color(0xFF23ECE8),
+                            ),
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) =>
+                                      BookDetailsScreen(book: book),
+                                ),
+                              );
+                            },
+                          );
+                        },
                       ),
-                      trailing: const Icon(
-                        Icons.arrow_forward_ios,
-                        size: 16,
-                        color: Color(0xFF23ECE8),
-                      ),
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => BookDetailsScreen(book: book),
-                          ),
-                        );
-                      },
-                    );
-                  },
+                    ),
+                  ],
                 );
               },
             ),

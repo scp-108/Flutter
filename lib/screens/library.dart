@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:adtflutter/models/book.dart';
 import 'package:adtflutter/screens/book_details.dart';
 
@@ -12,7 +13,9 @@ class LibraryScreen extends StatefulWidget {
 class _LibraryScreenState extends State<LibraryScreen> {
   @override
   Widget build(BuildContext context) {
-    final books = Book.savedBooks;
+    // Retrieves saved books from Hive storage.
+    final box = Hive.box<Book>('savedBooks');
+    final books = box.values.toList();
 
     return Scaffold(
       appBar: AppBar(
@@ -39,15 +42,20 @@ class _LibraryScreenState extends State<LibraryScreen> {
                 final book = books[index];
 
                 return ListTile(
-                  leading: Image.network(
-                    book.coverUrl,
-                    width: 45,
-                    height: 60,
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) {
-                      return const Icon(Icons.book, color: Color(0xFF23ECE8));
-                    },
-                  ),
+                  leading: book.coverUrl.isNotEmpty
+                      ? Image.network(
+                          book.coverUrl,
+                          width: 45,
+                          height: 60,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) {
+                            return const Icon(
+                              Icons.book,
+                              color: Color(0xFF23ECE8),
+                            );
+                          },
+                        )
+                      : const Icon(Icons.book, color: Color(0xFF23ECE8)),
                   title: Text(book.title),
                   subtitle: Text(
                     book.author,

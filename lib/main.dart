@@ -3,7 +3,22 @@ import 'package:flutter/material.dart';
 import 'screens/home.dart';
 import 'screens/library.dart';
 
-void main() {
+import 'package:hive_flutter/hive_flutter.dart';
+import 'package:adtflutter/models/book.dart';
+
+// Initializes Hive storage and registers the Book adapter before launching ReadMedia.
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Hive.initFlutter();
+
+  Hive.registerAdapter(BookAdapter());
+
+  // Opens the box for storing previously searched books.
+  await Hive.openBox<Book>('bookCache');
+
+  await Hive.openBox<Book>('savedBooks');
+
   runApp(const ReadMediaApp());
 }
 

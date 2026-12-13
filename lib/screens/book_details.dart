@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:adtflutter/models/book.dart';
 import 'package:adtflutter/services/book_repository.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
 class BookDetailsScreen extends StatefulWidget {
   final Book book;
@@ -24,7 +25,10 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
   void initState() {
     super.initState();
 
-    isSaved = Book.savedBooks.contains(widget.book);
+    // Checks if the book is already saved in Hive.
+    isSaved = Hive.box<Book>('savedBooks').containsKey(
+      widget.book.workKey ?? '${widget.book.title}_${widget.book.author}',
+    );
 
     descriptionFuture = bookRepository.getBookDescription(widget.book.workKey);
   }
@@ -75,15 +79,21 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
 
             // Save Bookmark Button
             IconButton(
-              onPressed: () {
+              onPressed: () async {
+                final box = Hive.box<Book>('savedBooks');
+
+                final bookKey = book.workKey ?? '${book.title}_${book.author}';
+
+                if (isSaved) {
+                  // Removes the book from Hive.
+                  await box.delete(bookKey);
+                } else {
+                  // Saves the book to Hive.
+                  await box.put(bookKey, book);
+                }
+
                 setState(() {
-                  if (isSaved) {
-                    Book.savedBooks.remove(book);
-                    isSaved = false;
-                  } else {
-                    Book.savedBooks.add(book);
-                    isSaved = true;
-                  }
+                  isSaved = !isSaved;
                 });
               },
               icon: Icon(
@@ -188,13 +198,40 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
               ),
 
             // Alternative Title
-            if (book.alternativeTitle != null &&
-                book.alternativeTitle!.isNotEmpty)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.translate, color: Color(0xFF23ECE8)),
-                title: const Text('English / Alternative Title'),
-                subtitle: Text(book.alternativeTitle!),
+            // Alternative Titles
+            if (book.workKey != null)
+              FutureBuilder<List<String>>(
+                future: bookRepository.getAlternativeTitles(
+                  book.workKey!,
+                  book.title,
+                ),
+                builder: (context, snapshot) {
+                  final titles = snapshot.data ?? [];
+
+                  if (titles.isEmpty) {
+                    return const SizedBox.shrink();
+                  }
+
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: Icon(
+                          Icons.translate,
+                          color: Color(0xFF23ECE8),
+                        ),
+                        title: Text('Other Available Titles'),
+                      ),
+                      ...titles.map(
+                        (title) => Padding(
+                          padding: const EdgeInsets.only(left: 56, bottom: 12),
+                          child: Text(title),
+                        ),
+                      ),
+                    ],
+                  );
+                },
               ),
           ],
         ),
