@@ -25,14 +25,24 @@ Open Library API – [https://openlibrary.org/developers/api](https://openlibrar
 
 ## How to Run
 
-1. `flutter pub get`
-2. `flutter run`
+1. Install dependencies:
+   ```bash
+   flutter pub get
+   ```
+2. Run the app:
+   ```bash
+   flutter run
+   ```
 
-To build the APK:
+## Building the APK
+
+To build a release APK (for both initial and updated versions):
 
 ```bash
 flutter build apk --release
 ```
+
+*(Note: Before building an updated version, remember to increment the `version` number in `pubspec.yaml`.)*
 
 ## Screenshots
 
